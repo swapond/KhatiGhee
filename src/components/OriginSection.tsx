@@ -10,7 +10,7 @@ export function OriginSection() {
     <section
       id="origin"
       aria-labelledby="origin-heading"
-      className="bg-[#EDE2CE] py-16 sm:py-20 lg:py-24 border-t border-[#193B2B]/10"
+      className="scroll-mt-16 md:scroll-mt-[72px] bg-[#EDE2CE] py-16 sm:py-20 lg:py-24 border-t border-[#193B2B]/10"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

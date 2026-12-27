@@ -40,11 +40,11 @@ export function FoodShowcaseSection() {
                 fallbackLabel="খিচুড়ি"
               />
             </div>
-            <figcaption className="mt-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <span className="font-display font-bold text-[22px] text-[#FAF6ED] leading-snug">
+            <figcaption className="mt-3.5 space-y-0.5">
+              <span className="block font-display font-bold text-[22px] text-[#FAF6ED] leading-snug">
                 খিচুড়ি
               </span>
-              <span className="text-[14.5px] text-[#EDE2CE]/80">
+              <span className="block text-[14.5px] text-[#EDE2CE]/80">
                 বেরেস্তা ও গরম ভুনা খিচুড়িতে সোনালি ঘিয়ের সুবাস
               </span>
             </figcaption>

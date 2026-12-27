@@ -31,7 +31,7 @@ export function ProductSelectionSection({
     <section
       id="products"
       aria-labelledby="products-heading"
-      className="bg-[#FAF6ED] pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-20 lg:pb-16"
+      className="scroll-mt-16 md:scroll-mt-[72px] bg-[#FAF6ED] pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-20 lg:pb-16"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}

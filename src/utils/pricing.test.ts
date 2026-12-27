@@ -6,6 +6,7 @@ import {
   clampQuantity,
   createOrderReference,
   formatBdt,
+  formatBdtCompact,
   isValidBangladeshPhone,
   normalizeDigits,
   toBanglaDigits,
@@ -21,6 +22,8 @@ test('formats BDT amounts using Bangla numerals and comma grouping', () => {
   assert.equal(formatBdt(420), '৳ ৪২০');
   assert.equal(formatBdt(1550), '৳ ১,৫৫০');
   assert.equal(formatBdt(-50), '৳ ০');
+  assert.equal(formatBdtCompact(850), '৳৮৫০');
+  assert.equal(formatBdtCompact(1670), '৳১,৬৭০');
 });
 
 test('clamps quantity between 1 and 20', () => {

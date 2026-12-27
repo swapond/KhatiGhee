@@ -1,11 +1,8 @@
 import { ArrowRight } from 'lucide-react';
-import { BRAND_ASSETS, type ProductVariant } from '../data/catalog';
-import { formatBdt } from '../utils/pricing';
+import { BRAND_ASSETS } from '../data/catalog';
 import { SmartImage } from './SmartImage';
 
 interface HeroSectionProps {
-  selectedVariant: ProductVariant;
-  onScrollToOrder: () => void;
   onScrollToProducts: () => void;
 }
 
@@ -14,11 +11,7 @@ interface HeroSectionProps {
  * oversized mustard-gold surface, bold slanted Bengali display headline,
  * dominant jar + brass spoon photograph, and slim woven gamcha edge border.
  */
-export function HeroSection({
-  selectedVariant,
-  onScrollToOrder,
-  onScrollToProducts,
-}: HeroSectionProps) {
+export function HeroSection({ onScrollToProducts }: HeroSectionProps) {
   return (
     <section
       id="top"
@@ -80,34 +73,15 @@ export function HeroSection({
               গরম ভাত থেকে প্রিয় পোলাও, প্রতিটি খাবারে যোগ করুন ঘিয়ের অনন্য স্বাদ ও সুবাস।
             </p>
 
-            <div className="mt-6 sm:mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <button
-                type="button"
-                onClick={onScrollToOrder}
-                className="inline-flex items-center justify-center gap-2.5 h-12 sm:h-13 px-6 sm:px-8 bg-[#193B2B] text-[#FAF6ED] text-[16px] sm:text-[17px] font-semibold transition-colors duration-150 hover:bg-[#112A1E] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#193B2B] focus-visible:outline-offset-2 whitespace-nowrap shrink-0"
-              >
-                <span>এখনই অর্ডার করুন</span>
-                <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-
+            <div className="mt-6 sm:mt-8">
               <button
                 type="button"
                 onClick={onScrollToProducts}
-                className="inline-flex items-center min-h-[44px] py-1 text-[15px] sm:text-[16px] font-semibold text-[#193B2B] cursor-pointer whitespace-nowrap shrink-0 group"
+                className="inline-flex items-center justify-center gap-2.5 h-12 sm:h-13 px-6 sm:px-8 bg-[#193B2B] text-[#FAF6ED] text-[16px] sm:text-[17px] font-semibold transition-colors duration-150 hover:bg-[#112A1E] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#193B2B] focus-visible:outline-offset-2 whitespace-nowrap shrink-0"
               >
-                <span className="border-b-2 border-[#193B2B]/55 pb-0.5 group-hover:border-[#193B2B] transition-colors">
-                  ওজন ও মূল্য দেখুন
-                </span>
+                <span>ওজন ও মূল্য দেখুন</span>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>
-            </div>
-
-            {/* Quiet unboxed purchase preview line */}
-            <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] sm:text-[14px] font-medium text-[#193B2B]/90 tabular-nums">
-              <span>{selectedVariant.weightLabel} জার</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatBdt(selectedVariant.price)} (নমুনা মূল্য)</span>
-              <span aria-hidden="true">·</span>
-              <span>ক্যাশ অন ডেলিভারি</span>
             </div>
           </div>
         </div>

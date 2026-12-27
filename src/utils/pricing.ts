@@ -28,6 +28,12 @@ export function formatBdt(amount: number): string {
   return `৳ ${toBanglaDigits(formattedEn)}`;
 }
 
+export function formatBdtCompact(amount: number): string {
+  const safe = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
+  const formattedEn = safe.toLocaleString('en-US');
+  return `৳${toBanglaDigits(formattedEn)}`;
+}
+
 export function clampQuantity(value: number): number {
   if (!Number.isFinite(value)) return MIN_QUANTITY;
   return Math.min(MAX_QUANTITY, Math.max(MIN_QUANTITY, Math.round(value)));
