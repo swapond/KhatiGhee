@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette Tokens */
+  --color-forest: #193B2B;
+  --color-forest-deep: #112A1E;
+  --color-forest-muted: #2C4F3E;
+  --color-gold: #D9A441;
+  --color-gold-warm: #E3B456;
+  --color-gold-deep: #B9862A;
+  --color-terracotta: #A13D2D;
+  --color-ivory: #FAF6ED;
+  --color-beige: #EDE2CE;
+  --color-beige-deep: #DFD0B5;
+  --color-ink: #1C2B22;
+  --color-ink-muted: #4B5B51;
+
+  /* Typography Families (2+1 rule: Anek Bangla display + Hind Siliguri body + Manrope brand/numerals) */
+  --font-display: "Anek Bangla", "Hind Siliguri", sans-serif;
+  --font-body: "Hind Siliguri", "Manrope", sans-serif;
+  --font-brand: "Manrope", "Hind Siliguri", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle traditional woven gamcha stripe pattern for restrained edge accents */
+.gamcha-edge {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      #A13D2D 0px,
+      #A13D2D 3px,
+      #FAF6ED 3px,
+      #FAF6ED 6px,
+      #A13D2D 6px,
+      #A13D2D 8px,
+      #EDE2CE 8px,
+      #EDE2CE 12px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(250, 246, 237, 0.35) 0px,
+      rgba(250, 246, 237, 0.35) 2px,
+      transparent 2px,
+      transparent 6px
+    );
+}
+
+/* Subtle horizontal weave hairline echoing handloom texture */
+.weave-divider {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #193B2B 0px,
+    #193B2B 14px,
+    transparent 14px,
+    transparent 18px,
+    #D9A441 18px,
+    #D9A441 24px,
+    transparent 24px,
+    transparent 28px
+  );
+  opacity: 0.22;
+}
+
+/* Subtle paper grain overlay strictly for large solid hero/editorial surfaces */
+.paper-texture {
+  background-image: radial-gradient(rgba(25, 59, 43, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.hero-slant {
+  transform: skewX(-4deg);
+}
